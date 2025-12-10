@@ -1,6 +1,6 @@
 import json
 import os
-from flask import Flask, render_template, request
+from flask import Flask, render_template, request, redirect, url_for
 
 app = Flask(__name__)
 
@@ -32,11 +32,39 @@ def tasks():
 
     if request.method == "POST":
         task = request.form.get("task")
-        tasks.append(task)
+        tasks.append({"text": task, "done": False})
         save_tasks(tasks)
         message = f"Task '{task}' added successfully!"
 
     return render_template("page1.html", tasks=tasks, message=message)
+
+@app.route("/delete/<int:index>", methods=["POST"])
+def delete_task(index):
+    tasks = load_tasks()
+    if 0 <= index < len(tasks):
+        deleted = tasks.pop(index)
+        save_tasks(tasks)
+        message = f"Deleted task '{deleted['text']}'"
+    else:
+        message = "Task not found."
+    return render_template("page1.html", tasks=tasks, message=message)
+
+@app.route("/complete/<int:index>", methods=["POST"])
+def complete_task(index):
+    tasks = load_tasks()
+    if 0 <= index < len(tasks):
+        tasks[index]["done"] = True
+        save_tasks(tasks)
+        message = f"Marked task '{tasks[index]['text']}' as completed!"
+    else:
+        message = "Task not found."
+    return render_template("page1.html", tasks=tasks, message=message)
+
+@app.route("/reset", methods=["POST"])
+def reset_tasks():
+    save_tasks([])
+    message = "All tasks have been cleared."
+    return render_template("page1.html", tasks=[], message=message)
 
 @app.route("/quotes")
 def quotes():

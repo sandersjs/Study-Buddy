@@ -3,7 +3,7 @@
 <h2 class="mb-3">Tasks</h2>
 
 {% if message %}
-  <div class="alert alert-success">{{ message }}</div>
+  <div class="alert alert-info">{{ message }}</div>
 {% endif %}
 
 <div class="card border-success mb-4">
@@ -12,7 +12,7 @@
     <form method="post">
       <div class="mb-3">
         <label for="task" class="form-label">Task description</label>
-        <input type="text" id="task" name="task" class="form-control" placeholder="e.g., Finish CIS assignment" required />
+        <input type="text" id="task" name="task" class="form-control" required />
       </div>
       <button type="submit" class="btn btn-success">Add Task</button>
     </form>
@@ -22,15 +22,28 @@
 <div class="card border-primary">
   <div class="card-header">Current Tasks</div>
   <ul class="list-group list-group-flush">
-    {% if tasks and tasks|length > 0 %}
-      {% for t in tasks %}
-        <li class="list-group-item d-flex justify-content-between align-items-center">
-          {{ t }}
-        </li>
-      {% endfor %}
-    {% else %}
-      <li class="list-group-item text-muted">No tasks added yet.</li>
-    {% endif %}
+    {% for t in tasks %}
+      <li class="list-group-item d-flex justify-content-between align-items-center">
+        <span {% if t.done %}class="text-decoration-line-through text-muted"{% endif %}>
+          {{ t.text }}
+        </span>
+        <div class="btn-group">
+          {% if not t.done %}
+            <form method="post" action="{{ url_for('complete_task', index=loop.index0) }}">
+              <button type="submit" class="btn btn-sm btn-success">Complete</button>
+            </form>
+          {% endif %}
+          <form method="post" action="{{ url_for('delete_task', index=loop.index0) }}">
+            <button type="submit" class="btn btn-sm btn-danger">Delete</button>
+          </form>
+        </div>
+      </li>
+    {% endfor %}
   </ul>
 </div>
+
+<hr>
+<form method="post" action="{{ url_for('reset_tasks') }}">
+  <button type="submit" class="btn btn-outline-danger">Reset All Tasks</button>
+</form>
 {% endblock %}
