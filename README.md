@@ -1,18 +1,17 @@
+Study Buddy Dashboard
+
+Study Buddy is a lightweight Flask web application designed to help students stay organized and motivated. It provides a simple interface for managing tasks, tracking progress, and viewing motivational quotes. All data is stored in a JSON file, making the app easy to run without a database.
 
 
 
-README — Recipe Explorer
+Features
+- Add new study tasks
+- Mark tasks as completed
+- Delete individual tasks
+- Reset all tasks with one click
+- Motivational quotes page
+- JSON-based storage (no database required)
+- Clean, responsive UI using Bootswatch Superhero theme
 
-```markdown
-# 🍳 Recipe Explorer
-
-Recipe Explorer is a simple Flask web application that allows users to browse, add, and organize recipes. Each recipe includes a title, ingredients, and instructions, all stored in a lightweight JSON file. The interface uses a clean Bootswatch theme for a modern, user-friendly experience.
-
-
-## 🚀 Features
-- View a list of saved recipes
-- Add new recipes through a simple form
-- JSON-based recipe storage (no database required)
-- Clean, responsive UI using Bootswatch Minty theme
-
-
+Use of AI in This Project
+AI tools were used to assist with code structuring, HTML template formatting, and documentation clarity. All final logic, design decisions, and implementation were reviewed and
